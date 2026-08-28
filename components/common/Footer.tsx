@@ -6,6 +6,7 @@ import { Phone, Mail, MapPin, Clock, Send, ArrowRight, Shield, Truck, Award, Loa
 import { useSettings } from '@/context/SettingsContext';
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
+import { BRAND } from '@/lib/brand';
 
 const FacebookIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -110,7 +111,7 @@ export function Footer() {
   const email = getSetting('contact_email', 'support@mayvanphongxanh.com');
   const workTime = getSetting('work_time', 'Thứ 2 – Thứ 7 | 08:00 – 17:30');
   const technicalPhone = getSetting('technical_phone', '1900 1234');
-  const footerLogo = getSetting('footer_logo', getSetting('site_logo', '/logo.png'));
+  const footerLogo = BRAND.logoPath;
 
   const fbLink = getSetting('social_facebook', '');
   const youtubeLink = getSetting('social_youtube', '');
@@ -122,7 +123,7 @@ export function Footer() {
   const finalYoutubeLink = youtubeLink ? (youtubeLink.startsWith('http') ? youtubeLink : `https://youtube.com/${youtubeLink}`) : '#';
 
   return (
-    <footer className="bg-[#1a2e1c] text-gray-300">
+    <footer className="bg-brand-ink text-gray-300">
       {/* Top promo bar */}
       <div className="bg-primary/20 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-3">
@@ -134,7 +135,7 @@ export function Footer() {
             ].map(({ icon: Icon, label, sub }) => (
               <div key={label} className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center shrink-0">
-                  <Icon className="w-4.5 h-4.5 text-green-400" />
+                  <Icon className="w-4.5 h-4.5 text-brand-cyan" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-white">{label}</p>
@@ -151,28 +152,28 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Col 1: Company Info */}
           <div className="lg:col-span-1">
-            <div className="relative w-48 h-[50px] mb-4">
-              <Image src={footerLogo} alt={companyName} fill className="object-contain object-left" unoptimized priority />
+            <div className="relative w-56 h-16 mb-4 rounded-lg bg-white p-2">
+              <Image src={footerLogo} alt={companyName} fill sizes="224px" className="object-contain object-left p-2" />
             </div>
             <p className="text-xs text-gray-400 leading-relaxed mb-4">{companyDescription}</p>
 
             <div className="space-y-2 text-xs">
               <div className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-green-400 mt-0.5 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-brand-cyan mt-0.5 shrink-0" />
                 <span className="text-gray-400">{address}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-green-400 shrink-0" />
+                <Phone className="w-3.5 h-3.5 text-brand-cyan shrink-0" />
                 <a href={`tel:${phone.replace(/[\.\s]/g, '')}`} className="text-gray-400 hover:text-white transition-colors">{phone}</a>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-green-400 shrink-0" />
+                <Mail className="w-3.5 h-3.5 text-brand-cyan shrink-0" />
                 <a href={`mailto:${email}`} className="text-gray-400 hover:text-white transition-colors">
                   {email}
                 </a>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 text-green-400 shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-brand-cyan shrink-0" />
                 <span className="text-gray-400">{workTime}</span>
               </div>
             </div>
@@ -302,7 +303,7 @@ export function Footer() {
             {/* Hotline card */}
             <div className="mt-5 bg-white/5 border border-white/10 rounded-xl p-4">
               <p className="text-xs text-gray-400 mb-1">Hỗ trợ kỹ thuật</p>
-              <a href={`tel:${technicalPhone.replace(/[\.\s]/g, '')}`} className="text-lg font-bold text-green-400 hover:text-green-300 transition-colors block">
+              <a href={`tel:${technicalPhone.replace(/[\.\s]/g, '')}`} className="text-lg font-bold text-brand-cyan hover:text-brand-yellow transition-colors block">
                 {technicalPhone}
               </a>
               <p className="text-[10px] text-gray-500 mt-0.5">{workTime}</p>

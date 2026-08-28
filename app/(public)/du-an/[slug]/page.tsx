@@ -220,7 +220,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               </div>
 
               {/* CTA Widget */}
-              <div className="bg-gradient-to-br from-primary to-green-600 rounded-xl shadow-sm p-6 text-white text-center">
+              <div className="bg-gradient-to-br from-primary to-brand-magenta rounded-xl shadow-sm p-6 text-white text-center">
                 <h3 className="text-xl font-bold mb-3">Bạn có dự án tương tự?</h3>
                 <p className="text-primary-foreground/90 text-sm mb-6">
                   Đội ngũ kỹ sư của Liên nghi sẵn sàng tư vấn và cung cấp giải pháp thiết bị tối ưu nhất.

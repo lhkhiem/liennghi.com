@@ -16,7 +16,7 @@ export function BlogSection({ posts = [] }: { posts?: any[] }) {
   if (!featured) return null;
 
   return (
-    <section className="py-8 bg-[#F4F7F6] border-t border-gray-100">
+    <section className="py-8 bg-background border-t border-gray-100">
       <div className="mx-auto max-w-7xl px-4">
         {/* Header */}
         <div className="flex items-start sm:items-center justify-between gap-3 mb-4 sm:mb-5">

@@ -26,8 +26,8 @@ const getIcon = (name: string) => {
 const getBadgeStyle = (badge: string) => {
   if (badge.includes('Vàng') || badge.includes('Gold')) return 'bg-yellow-50 text-yellow-700 border-yellow-200';
   if (badge.includes('Bạc') || badge.includes('Silver')) return 'bg-slate-50 text-slate-600 border-slate-200';
-  if (badge.includes('Chiến lược') || badge.includes('Strategic')) return 'bg-blue-50 text-blue-700 border-blue-200';
-  return 'bg-green-50 text-green-700 border-green-200';
+  if (badge.includes('Chiến lược') || badge.includes('Strategic')) return 'bg-secondary text-secondary-foreground border-brand-cyan/20';
+  return 'bg-primary/5 text-primary border-primary/20';
 };
 
 export default async function PartnerPage() {
@@ -108,8 +108,8 @@ export default async function PartnerPage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 pb-40">
 
           {/* Badge */}
-          <div className="inline-flex items-center mb-6 rounded-full border border-green-500/30 bg-green-500/10 px-4 py-1.5">
-            <span className="text-xs font-bold tracking-widest uppercase text-green-400">
+          <div className="inline-flex items-center mb-6 rounded-full border border-brand-cyan/30 bg-brand-cyan/10 px-4 py-1.5">
+            <span className="text-xs font-bold tracking-widest uppercase text-brand-cyan">
               Đối tác ủy quyền chính hãng
             </span>
           </div>
@@ -118,7 +118,7 @@ export default async function PartnerPage() {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
             <span className="text-white">Hệ sinh thái thương hiệu</span>
             <br />
-            <span className="text-green-500">đẳng cấp quốc tế</span>
+            <span className="text-brand-cyan">đẳng cấp quốc tế</span>
           </h1>
 
           {/* Description */}
@@ -155,7 +155,7 @@ export default async function PartnerPage() {
               key={idx}
               className={`flex flex-col items-center justify-center py-8 px-4 text-center ${idx < stats.length - 1 ? 'border-r border-slate-100' : ''}`}
             >
-              <span className="text-3xl md:text-4xl font-extrabold text-green-600 mb-2">{stat.title}</span>
+              <span className="text-3xl md:text-4xl font-extrabold text-primary mb-2">{stat.title}</span>
               <span className="text-sm font-bold text-slate-800">{stat.subtitle}</span>
               <span className="text-xs text-slate-500 mt-1">{stat.desc}</span>
             </div>

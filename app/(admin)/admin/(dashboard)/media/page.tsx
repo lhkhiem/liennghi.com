@@ -1136,7 +1136,7 @@ export default function MediaPage() {
                 className="flex items-center gap-2 p-2.5 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 text-sm text-gray-800 dark:text-gray-200 transition-colors"
               >
                 <FolderOpen className="h-4 w-4 text-primary" />
-                <span className="font-medium">— Thư mục gốc (Tất cả ảnh) —</span>
+                <span className="font-medium">— Thư mục gốc —</span>
               </div>
               {allFolders.map(f => (
                 <div

@@ -16,6 +16,7 @@ import { useCompare } from '@/context/CompareContext';
 import { slugify, productSlug } from '@/lib/utils';
 import { useSettings } from '@/context/SettingsContext';
 import { CategoryIcon } from './CategoryIcon';
+import { BRAND } from '@/lib/brand';
 
 // ──────────────────────────────────────────
 // Inline SearchBar (full-width, with category select)
@@ -311,7 +312,7 @@ export function Header({ categories: initialCategories = [] }: { categories?: an
   const hotline = getSetting('contact_phone', '0987.654.321');
   const email = getSetting('contact_email', 'support@mayvanphongxanh.com');
   const workTime = getSetting('work_time', '08:00 – 17:30 (Thứ 2 – Thứ 7)');
-  const siteLogo = getSetting('site_logo', '/logo.png');
+  const siteLogo = BRAND.logoPath;
 
   // Fetch categories nếu chưa có
   useEffect(() => {
@@ -352,12 +353,12 @@ export function Header({ categories: initialCategories = [] }: { categories?: an
     <header className="sticky top-0 z-50 w-full shadow-md">
       {/* ── Tier 1: Topbar ── */}
       <div
-        className={`bg-[#1B5E20] text-white text-xs overflow-hidden transition-all duration-300 ease-in-out ${isScrolled ? 'max-h-0 py-0 opacity-0' : 'max-h-10 py-1.5 opacity-100'
+        className={`bg-brand-ink text-white text-xs overflow-hidden transition-all duration-300 ease-in-out ${isScrolled ? 'max-h-0 py-0 opacity-0' : 'max-h-10 py-1.5 opacity-100'
           }`}
       >
         <div className="mx-auto max-w-7xl px-4 flex justify-between items-center">
           <div className="hidden sm:flex items-center gap-5">
-            <a href={`mailto:${email}`} className="flex items-center gap-1.5 hover:text-green-200 transition-colors">
+            <a href={`mailto:${email}`} className="flex items-center gap-1.5 hover:text-brand-cyan transition-colors">
               <Mail className="w-3 h-3" />
               <span>{email}</span>
             </a>
@@ -367,11 +368,11 @@ export function Header({ categories: initialCategories = [] }: { categories?: an
             </div>
           </div>
           <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
-            <a href={`tel:${hotline.replace(/[\.\s]/g, '')}`} className="flex items-center gap-1.5 hover:text-green-200 transition-colors">
+            <a href={`tel:${hotline.replace(/[\.\s]/g, '')}`} className="flex items-center gap-1.5 hover:text-brand-yellow transition-colors">
               <Phone className="w-3 h-3" />
               <span className="font-semibold">{hotline}</span>
             </a>
-            <Link href="/lien-he" className="flex items-center gap-1.5 hover:text-green-200 transition-colors">
+            <Link href="/lien-he" className="flex items-center gap-1.5 hover:text-brand-cyan transition-colors">
               <Headphones className="w-3 h-3" />
               <span>Hỗ trợ kỹ thuật</span>
             </Link>
@@ -494,7 +495,7 @@ export function Header({ categories: initialCategories = [] }: { categories?: an
 
       {/* ── Tier 3: Navbar ── */}
       <div
-        className={`hidden lg:block bg-[#2E7D32] transition-all duration-300 ease-in-out ${isScrolled ? 'max-h-0 opacity-0 overflow-hidden' : 'max-h-16 opacity-100 overflow-visible'
+        className={`hidden lg:block bg-primary border-b-2 border-brand-yellow transition-all duration-300 ease-in-out ${isScrolled ? 'max-h-0 opacity-0 overflow-hidden' : 'max-h-16 opacity-100 overflow-visible'
           }`}
       >
         <div className="mx-auto max-w-7xl px-4">

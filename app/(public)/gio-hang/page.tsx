@@ -15,7 +15,7 @@ export default function CartPage() {
   const total = subtotal + shipping;
 
   return (
-    <main className="min-h-screen bg-[#F4F7F6] flex flex-col">
+    <main className="min-h-screen bg-background flex flex-col">
       <Header />
 
       <div className="flex-1 max-w-7xl mx-auto px-4 py-8 w-full">

@@ -19,7 +19,7 @@ export function FeaturedProducts({ products = [], categories = [] }: { products?
   };
 
   return (
-    <section className="py-8 bg-[#F4F7F6]">
+    <section className="py-8 bg-background">
       <div className="mx-auto max-w-7xl px-4">
         {/* Section header */}
         <div className="flex items-start sm:items-center justify-between gap-3 mb-4 sm:mb-5">
@@ -111,4 +111,3 @@ export function FeaturedProducts({ products = [], categories = [] }: { products?
     </section>
   );
 }
-

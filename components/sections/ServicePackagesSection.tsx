@@ -36,9 +36,9 @@ export function ServicePackagesSection({ products = [] }: { products?: any[] }) 
               : 0;
 
             const gradients = [
-              'from-blue-600 to-indigo-700',
-              'from-purple-600 to-pink-700',
-              'from-green-600 to-teal-700',
+              'from-brand-cyan to-brand-cyan-strong',
+              'from-brand-magenta to-brand-magenta-strong',
+              'from-brand-yellow to-brand-magenta',
             ];
 
             return (

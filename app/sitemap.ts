@@ -1,9 +1,31 @@
 import { MetadataRoute } from 'next';
+import { unstable_cache } from 'next/cache';
+import { connection } from 'next/server';
 import { prisma } from '@/lib/db';
 
-export const revalidate = 3600; // Tự động làm mới sitemap mỗi 1 giờ (3600 giây)
+const getSitemapData = unstable_cache(
+  async () => Promise.all([
+    prisma.category.findMany({
+      where: { isActive: true },
+      select: { slug: true },
+    }),
+    prisma.product.findMany({
+      where: { isActive: true, deletedAt: null },
+      select: { slug: true, updatedAt: true },
+    }),
+    prisma.post.findMany({
+      where: { isActive: true },
+      select: { slug: true, updatedAt: true },
+    }),
+  ]),
+  ['sitemap-data'],
+  { revalidate: 3600, tags: ['sitemap'] },
+);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Dữ liệu DB chỉ được đọc khi có request, không chặn build production.
+  await connection();
+
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mayvanphongxanh.com').replace(/\/$/, '');
 
   // 1. Các trang tĩnh cố định
@@ -89,12 +111,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   try {
-    // 2. Danh mục sản phẩm (Category)
-    const categories = await prisma.category.findMany({
-      where: { isActive: true },
-      select: { slug: true },
-    });
+    const [categories, products, posts] = await getSitemapData();
 
+    // 2. Danh mục sản phẩm (Category)
     const categoryUrls: MetadataRoute.Sitemap = categories.map((cat) => ({
       url: `${baseUrl}/danh-muc/${cat.slug}`,
       lastModified: new Date(),
@@ -103,17 +122,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
     // 3. Sản phẩm (Product)
-    const products = await prisma.product.findMany({
-      where: {
-        isActive: true,
-        deletedAt: null,
-      },
-      select: {
-        slug: true,
-        updatedAt: true,
-      },
-    });
-
     const productUrls: MetadataRoute.Sitemap = products.map((prod) => ({
       url: `${baseUrl}/san-pham/${prod.slug}`,
       lastModified: prod.updatedAt || new Date(),
@@ -122,16 +130,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
     // 4. Bài viết / Tin tức (Post)
-    const posts = await prisma.post.findMany({
-      where: {
-        isActive: true,
-      },
-      select: {
-        slug: true,
-        updatedAt: true,
-      },
-    });
-
     const postUrls: MetadataRoute.Sitemap = posts.map((post) => ({
       url: `${baseUrl}/tin-tuc/${post.slug}`,
       lastModified: post.updatedAt || new Date(),

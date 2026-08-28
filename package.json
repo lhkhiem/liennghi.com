@@ -11,6 +11,8 @@
     "postinstall": "prisma generate",
     "db:push:neon": "dotenv -e .env.neon -- prisma db push",
     "db:seed:neon": "dotenv -e .env.neon -- tsx prisma/seed.ts",
+    "media:sync": "tsx scripts/sync-uploads-to-db.ts",
+    "media:restore-folders": "tsx scripts/restore-media-folders-from-backup.ts",
     "zip": "tar -a -cf deploy.zip --exclude=node_modules --exclude=.next --exclude=.git --exclude=.env --exclude=.env.* --exclude=uploads --exclude=public/uploads --exclude=deploy.zip --exclude=deploy.tar.gz ."
   },
   "dependencies": {

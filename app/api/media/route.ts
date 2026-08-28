@@ -5,18 +5,20 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
     const search = searchParams.get('search')
-    let folderId = searchParams.get('folderId')
-    if (folderId === 'root' || folderId === 'null') folderId = null
+    const requestedFolderId = searchParams.get('folderId')
+    const folderId = requestedFolderId && requestedFolderId !== 'root' && requestedFolderId !== 'null'
+      ? requestedFolderId
+      : null
+
+    const assetFilter = search ? {
+      OR: [
+        { fileName: { contains: search, mode: 'insensitive' as const } },
+        { url: { contains: search, mode: 'insensitive' as const } },
+      ]
+    } : { folderId }
 
     const assets = await prisma.asset.findMany({
-      where: search ? {
-        OR: [
-          { fileName: { contains: search, mode: 'insensitive' } },
-          { url: { contains: search, mode: 'insensitive' } },
-        ]
-      } : {
-        folderId: folderId
-      },
+      where: assetFilter,
       orderBy: { createdAt: 'desc' },
     })
 

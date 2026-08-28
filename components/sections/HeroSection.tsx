@@ -41,7 +41,7 @@ export function HeroSection({ categories = [], sliders = [], banners = [] }: { c
   const hasBanners = banners && banners.length > 0;
 
   return (
-    <div className="bg-[#F4F7F6]">
+    <div className="bg-background">
       {/* ── Main hero grid ── */}
       <div className="mx-auto max-w-7xl px-4 pt-3 pb-2">
         <div className="flex gap-2.5">

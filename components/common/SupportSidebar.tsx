@@ -20,7 +20,7 @@ export function SupportSidebar() {
     <div className="bg-gray-50/50 p-4 rounded-2xl border border-gray-100 flex flex-col gap-3">
       {/* Box 1: Thời gian làm việc */}
       <div className="bg-white p-3.5 rounded-xl border border-gray-200 flex items-start gap-3 shadow-sm hover:border-primary/30 transition-colors">
-        <div className="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center shrink-0">
+        <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center shrink-0">
           <Clock className="w-5 h-5 text-primary" />
         </div>
         <div>
@@ -31,7 +31,7 @@ export function SupportSidebar() {
 
       {/* Box 2: Hotline */}
       <div className="bg-white p-3.5 rounded-xl border border-gray-200 flex items-start gap-3 shadow-sm hover:border-primary/30 transition-colors">
-        <div className="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center shrink-0">
+        <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center shrink-0">
           <Phone className="w-5 h-5 text-primary" />
         </div>
         <div>
@@ -42,7 +42,7 @@ export function SupportSidebar() {
 
       {/* Box 3: CSKH */}
       <div className="bg-white p-3.5 rounded-xl border border-gray-200 flex items-start gap-3 shadow-sm hover:border-primary/30 transition-colors">
-        <div className="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center shrink-0">
+        <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center shrink-0">
           <Headphones className="w-5 h-5 text-primary" />
         </div>
         <div>
@@ -53,7 +53,7 @@ export function SupportSidebar() {
 
       {/* Box 4: Kỹ thuật */}
       <div className="bg-white p-3.5 rounded-xl border border-gray-200 flex items-start gap-3 shadow-sm hover:border-primary/30 transition-colors">
-        <div className="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center shrink-0">
+        <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center shrink-0">
           <Wrench className="w-5 h-5 text-primary" />
         </div>
         <div>
@@ -64,16 +64,16 @@ export function SupportSidebar() {
 
       {/* Box 5: Thông tin thanh toán */}
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mt-1">
-        <div className="bg-[#4a8a50] px-4 py-3 flex items-center gap-2">
+        <div className="bg-primary px-4 py-3 flex items-center gap-2">
           <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center shrink-0">
             <Building2 className="w-4 h-4 text-white" />
           </div>
           <h4 className="font-bold text-white text-sm">Thông tin thanh toán</h4>
         </div>
         <div className="p-4 space-y-4">
-          <div className="bg-green-50/50 p-3 rounded-lg border border-green-100/50 flex items-center gap-2">
+          <div className="bg-secondary/60 p-3 rounded-lg border border-brand-cyan/15 flex items-center gap-2">
             <span className="text-xs text-gray-600 font-medium whitespace-nowrap">Số tài khoản:</span>
-            <span className="text-lg font-bold text-[#4a8a50] tracking-wide">{bankAccount}</span>
+            <span className="text-lg font-bold text-primary tracking-wide">{bankAccount}</span>
           </div>
           
           <div className="space-y-3 text-xs">

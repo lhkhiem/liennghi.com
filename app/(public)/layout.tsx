@@ -12,6 +12,7 @@ import { CompareBar } from "@/components/compare/CompareBar";
 import { SettingsProvider } from "@/context/SettingsContext";
 import { prisma } from "@/lib/db";
 import { cleanUrl } from "@/lib/utils";
+import { BRAND } from "@/lib/brand";
 
 const inter = Inter({ variable: '--font-inter', subsets: ['latin', 'vietnamese'] })
 const jetbrainsMono = JetBrains_Mono({
@@ -39,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = settingsMap['seo_title']?.trim() || settingsMap['company_name']?.trim() || defaultTitle;
   const description = settingsMap['seo_description']?.trim() || settingsMap['company_description']?.trim() || defaultDesc;
   const rawFavicon = settingsMap['site_favicon'] || settingsMap['company_favicon'] || '/favicon.png';
-  const rawOgImage = settingsMap['seo_image'] || settingsMap['company_logo'] || settingsMap['site_logo'];
+  const rawOgImage = settingsMap['seo_image'] || BRAND.logoPath;
 
   const faviconUrl = cleanUrl(rawFavicon) || '/favicon.png';
   const ogImage = cleanUrl(rawOgImage);
@@ -75,7 +76,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#f1f8f4',
+  themeColor: BRAND.colors.ink,
 }
 
 export default async function PublicRootLayout({

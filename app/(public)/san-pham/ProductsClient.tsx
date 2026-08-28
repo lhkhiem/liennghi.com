@@ -461,7 +461,7 @@ export default function ProductsClient({
   }, [sortedProducts, visibleCount]);
 
   return (
-    <main className="min-h-screen bg-[#F4F7F6]">
+    <main className="min-h-screen bg-background">
       <Header />
       
       {headerContent}

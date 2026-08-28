@@ -123,7 +123,7 @@ export function CustomerReviews({ testimonials = [] }: { testimonials?: any[] })
   };
 
   return (
-    <section className="py-8 bg-gradient-to-b from-[#F4F7F6] to-[#E8F0EA] border-t border-gray-100 relative">
+    <section className="py-8 bg-gradient-to-b from-background to-secondary/70 border-t border-gray-100 relative">
       <div className="mx-auto max-w-7xl px-4">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-5">
