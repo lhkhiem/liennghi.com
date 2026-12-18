@@ -276,7 +276,7 @@ export default function ProductDetailClient({
                           {isRental && <span className="text-lg sm:text-xl font-semibold text-muted-foreground ml-1">/ tháng</span>}
                         </span>
                         {!isRental && (
-                          <VatBadge vatStatus={product?.vatStatus} className="text-xs sm:text-sm font-semibold px-2 py-0.5" />
+                          <VatBadge vatStatus={product?.vatStatus} label={product?.vatLabel} className="text-xs sm:text-sm font-semibold px-2 py-0.5" />
                         )}
                       </div>
                       {originalPrice && discount > 0 && (
@@ -386,9 +386,9 @@ export default function ProductDetailClient({
                 const displaySpecs = showAllQuickSpecs ? allSpecs : allSpecs.slice(0, INITIAL_LIMIT);
 
                 return (
-                  <div className="bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-100/80 dark:border-emerald-900/40 rounded-2xl p-3.5 sm:p-4 shadow-xs">
-                    <h3 className="text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-300 pb-2 border-b border-emerald-200/60 dark:border-emerald-800/40 mb-2 uppercase tracking-wider flex items-center gap-2">
-                      <Info className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> Thông số nổi bật
+                  <div className="bg-secondary/70 dark:bg-primary/10 border border-primary/15 dark:border-brand-cyan/20 rounded-2xl p-3.5 sm:p-4 shadow-xs">
+                    <h3 className="text-xs sm:text-sm font-bold text-brand-navy dark:text-brand-cyan pb-2 border-b border-primary/20 dark:border-brand-cyan/20 mb-2 uppercase tracking-wider flex items-center gap-2">
+                      <Info className="w-4 h-4 text-primary dark:text-brand-cyan" /> Thông số nổi bật
                     </h3>
                     <ul className="text-xs sm:text-sm text-foreground space-y-2 py-0.5">
                       {displaySpecs.length > 0 ? (
@@ -396,7 +396,7 @@ export default function ProductDetailClient({
                           if (typeof spec === 'string') {
                             return (
                               <li key={idx} className="flex gap-2.5 items-start">
-                                <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 mt-1 shrink-0" />
+                                <span className="w-2 h-2 rounded-full bg-brand-gold mt-1 shrink-0" />
                                 <span className="leading-snug">{spec}</span>
                               </li>
                             );
@@ -405,7 +405,7 @@ export default function ProductDetailClient({
                           const value = spec?.value || spec?.val;
                           return (
                             <li key={idx} className="flex gap-2.5 items-start">
-                              <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 mt-1 shrink-0" />
+                              <span className="w-2 h-2 rounded-full bg-brand-gold mt-1 shrink-0" />
                               <span className="leading-snug">
                                 {label ? <><span className="text-muted-foreground font-semibold">{label}:</span> {value}</> : value}
                               </span>
@@ -423,7 +423,7 @@ export default function ProductDetailClient({
                       <button
                         type="button"
                         onClick={() => setShowAllQuickSpecs(!showAllQuickSpecs)}
-                        className="mt-2 pt-1.5 border-t border-emerald-100 dark:border-emerald-900/40 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 flex items-center justify-center gap-1 w-full transition-colors cursor-pointer"
+                        className="mt-2 pt-1.5 border-t border-primary/15 dark:border-brand-cyan/20 text-xs font-semibold text-primary dark:text-brand-cyan hover:text-brand-navy dark:hover:text-white flex items-center justify-center gap-1 w-full transition-colors cursor-pointer"
                       >
                         {showAllQuickSpecs ? (
                           <>Thu gọn <ChevronUp className="w-3.5 h-3.5" /></>

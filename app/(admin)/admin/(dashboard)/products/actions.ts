@@ -29,6 +29,13 @@ const processAttributes = (attrs?: { key: string, value: string }[]) => {
   return Object.keys(obj).length > 0 ? obj : Prisma.JsonNull;
 }
 
+async function validateVatStatus(code?: string, currentCode?: string | null) {
+  const vatStatus = (code || 'INCLUDED').trim().toUpperCase()
+  const option = await prisma.vatOption.findUnique({ where: { code: vatStatus }, select: { isActive: true } })
+  if (!option || (!option.isActive && currentCode !== vatStatus)) throw new Error('Trạng thái giá/VAT không hợp lệ hoặc đã tạm ngừng sử dụng.')
+  return vatStatus
+}
+
 export type ProductInput = {
   name: string
   slug: string
@@ -215,6 +222,7 @@ export async function normalizeCategoryOrders(categoryId: number) {
 
 export async function createProduct(input: ProductInput) {
   try {
+    const vatStatus = await validateVatStatus(input.vatStatus)
     let targetOrder = input.order ?? 0
     if (input.order === undefined) {
       const maxOrderProd = await prisma.product.findFirst({
@@ -250,7 +258,7 @@ export async function createProduct(input: ProductInput) {
         isActive: input.isActive,
         isFeatured: input.isFeatured || false,
         isContactPrice: input.isContactPrice || false,
-        vatStatus: input.vatStatus || 'INCLUDED',
+        vatStatus,
         isSeoCustom: input.isSeoCustom ?? false,
         metaTitle: input.metaTitle || null,
         metaDescription: input.metaDescription || null,
@@ -321,8 +329,10 @@ export async function updateProduct(id: number, input: ProductInput) {
 
     const existingProd = await prisma.product.findUnique({
       where: { id },
-      select: { order: true, categoryId: true },
+      select: { order: true, categoryId: true, vatStatus: true },
     })
+    if (!existingProd) return { error: 'Sản phẩm không tồn tại.' }
+    const vatStatus = await validateVatStatus(input.vatStatus, existingProd.vatStatus)
 
     if (existingProd && (input.order !== existingProd.order || input.categoryId !== existingProd.categoryId)) {
       await prisma.product.updateMany({
@@ -356,7 +366,7 @@ export async function updateProduct(id: number, input: ProductInput) {
           isActive: input.isActive,
           isFeatured: input.isFeatured ?? false,
           isContactPrice: input.isContactPrice ?? false,
-          vatStatus: input.vatStatus || 'INCLUDED',
+          vatStatus,
           isSeoCustom: input.isSeoCustom ?? false,
           metaTitle: input.metaTitle || null,
           metaDescription: input.metaDescription || null,
@@ -695,4 +705,3 @@ export async function duplicateProduct(id: number) {
     return { error: "Lỗi hệ thống. Không thể sao chép sản phẩm." }
   }
 }
-

@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db';
 import { notFound } from 'next/navigation';
 import ProductsClient from '@/app/(public)/san-pham/ProductsClient';
 import { cleanUrl } from '@/lib/utils';
+import { getSiteUrl } from '@/lib/site-url';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug: rawSlug } = await params;
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: 'Không tìm thấy danh mục | Liên nghi' };
   }
 
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://mayvanphongxanh.com').replace(/\/$/, '');
+  const baseUrl = getSiteUrl();
   
   // Option 1 Default SEO generation rules
   const defaultTitle = `${category.name} | Liên nghi`;

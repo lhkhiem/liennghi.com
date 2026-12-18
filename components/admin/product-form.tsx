@@ -61,11 +61,13 @@ export function ProductForm({
   categories,
   brands = [],
   availablePolicies: initialAvailablePolicies = [],
+  vatOptions = [],
 }: {
   initialData?: any;
   categories: any[];
   brands?: any[];
   availablePolicies?: any[];
+  vatOptions?: Array<{ code: string; label: string; description?: string | null; isActive: boolean }>;
 }) {
   const router = useRouter();
   const isEditing = !!initialData?.id;
@@ -463,16 +465,12 @@ export function ProductForm({
                   Trạng thái VAT (Thuế GTGT)
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {[
-                    { value: 'INCLUDED', label: 'Đã bao gồm VAT', desc: 'Giá đã có VAT 10%' },
-                    { value: 'EXCLUDED', label: 'Chưa bao gồm VAT', desc: 'Cộng thêm VAT khi xuất HĐ' },
-                    { value: 'NONE', label: 'Giá không VAT', desc: 'Không xuất hóa đơn VAT' },
-                  ].map((option) => (
+                  {vatOptions.filter((option) => option.isActive || option.code === form.vatStatus).map((option) => (
                     <label
-                      key={option.value}
+                      key={option.code}
                       className={cn(
                         "flex flex-col p-3 rounded-lg border cursor-pointer transition-all",
-                        form.vatStatus === option.value
+                        form.vatStatus === option.code
                           ? "border-primary bg-primary/5 ring-1 ring-primary"
                           : "border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600"
                       )}
@@ -481,14 +479,14 @@ export function ProductForm({
                         <input
                           type="radio"
                           name="vatStatus"
-                          value={option.value}
-                          checked={form.vatStatus === option.value}
+                          value={option.code}
+                          checked={form.vatStatus === option.code}
                           onChange={(e) => setForm({ ...form, vatStatus: e.target.value })}
                           className="text-primary focus:ring-primary h-4 w-4"
                         />
                         <span className="text-sm font-bold text-gray-900 dark:text-gray-100">{option.label}</span>
                       </div>
-                      <span className="text-xs text-gray-500 mt-1 pl-6">{option.desc}</span>
+                      <span className="text-xs text-gray-500 mt-1 pl-6">{option.description || 'Tuỳ chọn giá và VAT'}</span>
                     </label>
                   ))}
                 </div>

@@ -113,6 +113,14 @@ async function main() {
   await prisma.asset.deleteMany()
   await prisma.faq.deleteMany()
 
+  await prisma.vatOption.createMany({
+    data: [
+      { code: 'INCLUDED', label: 'Đã bao gồm VAT', description: 'Giá đã có VAT 10%', taxRate: 10, isTaxIncluded: true, order: 0 },
+      { code: 'EXCLUDED', label: 'Chưa bao gồm VAT', description: 'Cộng thêm VAT khi xuất HĐ', taxRate: 10, isTaxIncluded: false, order: 1 },
+      { code: 'NONE', label: 'Giá không VAT', description: 'Không xuất hóa đơn VAT', taxRate: 0, isTaxIncluded: false, order: 2 },
+    ], skipDuplicates: true,
+  })
+
   // 1. Seed Settings (Company Info)
   console.log('Seed Settings...')
   await prisma.setting.createMany({

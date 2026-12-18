@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/db';
+import { getSiteUrl } from '@/lib/site-url';
 import { Header } from '@/components/common/Header';
 import { Footer } from '@/components/common/Footer';
 import { ShareButtons } from '@/components/blog/share-buttons';
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://mayvanphongxanh.com';
+  const baseUrl = getSiteUrl();
   
   const isCustom = post.isSeoCustom;
 

@@ -13,6 +13,7 @@ import { SettingsProvider } from "@/context/SettingsContext";
 import { prisma } from "@/lib/db";
 import { cleanUrl } from "@/lib/utils";
 import { BRAND } from "@/lib/brand";
+import { getMetadataBase } from "@/lib/site-url";
 
 const inter = Inter({ variable: '--font-inter', subsets: ['latin', 'vietnamese'] })
 const jetbrainsMono = JetBrains_Mono({
@@ -46,6 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const ogImage = cleanUrl(rawOgImage);
 
   return {
+    metadataBase: getMetadataBase(),
     title: {
       default: title,
       template: `%s | ${settingsMap['company_name']?.trim() || 'Liên nghi'}`,

@@ -116,6 +116,23 @@ model ProductPolicy {
   products    Product[]
 }
 
+// Danh mục tuỳ chọn hiển thị giá/VAT. Product.vatStatus lưu mã ổn định
+// để giữ tương thích dữ liệu cũ và lịch sử đơn hàng.
+model VatOption {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  label         String
+  description   String?
+  taxRate       Float    @default(0)
+  isTaxIncluded Boolean  @default(false)
+  isActive      Boolean  @default(true)
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([isActive, order])
+}
+
 // 3. Biến thể Sản phẩm
 model ProductVariant {
   id                String  @id @default(cuid())
@@ -727,4 +744,3 @@ model AuditLog {
   @@index([action])
   @@index([entity])
 }
-

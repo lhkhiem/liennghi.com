@@ -214,6 +214,7 @@ export function HeroSection({ categories = [], sliders = [], banners = [] }: { c
                     className="absolute inset-0 bg-cover bg-center"
                     style={{ backgroundImage: `url(${slide.image})` }}
                   />
+                  <div className="absolute inset-0 bg-brand-navy/15 mix-blend-multiply pointer-events-none" />
 
                   {/* Localized gradient strictly behind text area */}
                   {(slide.title || slide.description || slide.badge || slide.btnPrimaryLabel || slide.btnSecondaryLabel) && (
@@ -222,7 +223,7 @@ export function HeroSection({ categories = [], sliders = [], banners = [] }: { c
 
                   <div className="relative h-full flex flex-col justify-center px-3.5 sm:px-8 max-w-[85%] sm:max-w-[45%] md:max-w-[38%] lg:max-w-[35%]">
                     {slide.badge && (
-                      <span className="inline-block text-[10px] sm:text-xs font-semibold text-yellow-300 bg-yellow-300/20 border border-yellow-300/30 rounded-full px-2 py-0.5 sm:px-3 sm:py-1 mb-1 sm:mb-3 w-fit backdrop-blur-sm shadow-sm">
+                      <span className="inline-block text-[10px] sm:text-xs font-semibold text-brand-gold bg-brand-gold/15 border border-brand-gold/30 rounded-full px-2 py-0.5 sm:px-3 sm:py-1 mb-1 sm:mb-3 w-fit backdrop-blur-sm shadow-sm">
                         {slide.badge}
                       </span>
                     )}

@@ -1,20 +1,29 @@
 module.exports = {
   apps: [
     {
-      name: "mvpx",
+      name: "liennghi",
+      cwd: __dirname,
       script: ".next/standalone/server.js",
-      // Giới hạn bộ nhớ Heap của Node.js phù hợp để tránh OOM khi xử lý buffer ảnh Sharp
-      node_args: "--max-old-space-size=512",
-      // Tự động restart nếu bộ nhớ vượt quá 600MB
-      max_memory_restart: "600M",
-      
-      env_file: ".env",
-      env: {
-        PORT: 3001,
-        NEXTAUTH_URL: "https://mayvanphongxanh.com",
+
+      exec_mode: "fork",
+      instances: 1,
+      autorestart: true,
+
+      // Node >= 20.6 hỗ trợ nạp trực tiếp file .env
+      node_args: "--env-file=.env --max-old-space-size=512",
+
+      // RSS gồm cả V8 heap, Sharp/native buffer và mã ứng dụng
+      max_memory_restart: "750M",
+
+      env_production: {
+        NODE_ENV: "production",
+        PORT: "3002",
+        HOSTNAME: "127.0.0.1",
+        NEXTAUTH_URL: "https://liennghi.com",
         AUTH_TRUST_HOST: "true"
-      }
+      },
+
+      time: true
     }
   ]
 }
-

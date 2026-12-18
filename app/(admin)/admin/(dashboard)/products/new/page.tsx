@@ -2,16 +2,18 @@ import { ProductForm } from "@/components/admin/product-form";
 import { getCategories } from "@/app/(admin)/admin/(dashboard)/categories/actions";
 import { getBrands } from "@/app/(admin)/admin/(dashboard)/brands/actions";
 import { getProduct, getPolicies } from "@/app/(admin)/admin/(dashboard)/products/actions";
+import { getVatOptions } from "@/app/(admin)/admin/(dashboard)/vat-options/actions";
 
 export default async function NewProductPage({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
-  const [categoriesRes, brandsRes, policiesRes] = await Promise.all([
+  const [categoriesRes, brandsRes, policiesRes, vatOptions] = await Promise.all([
     getCategories(),
     getBrands(),
     getPolicies(),
+    getVatOptions(),
   ]);
   const categories = categoriesRes.data || [];
   const brands = brandsRes.data || [];
@@ -56,8 +58,8 @@ export default async function NewProductPage({
       categories={categories} 
       brands={brands}
       availablePolicies={availablePolicies}
+      vatOptions={vatOptions}
       initialData={Object.keys(initialData).length > 0 ? initialData : undefined}
     />
   );
 }
-

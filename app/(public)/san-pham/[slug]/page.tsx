@@ -2,6 +2,7 @@ import { prisma } from '@/lib/db';
 import { notFound } from 'next/navigation';
 import ProductDetailClient from './ProductDetailClient';
 import { idFromSlug, cleanUrl } from '@/lib/utils';
+import { getSiteUrl } from '@/lib/site-url';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug: rawSlug } = await params;
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   }
   
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://mayvanphongxanh.com';
+  const baseUrl = getSiteUrl();
 
   const isCustom = dbProduct.isSeoCustom;
 
@@ -158,6 +159,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     productType: dbProduct.productType,
     isContactPrice: dbProduct.isContactPrice,
     vatStatus: dbProduct.vatStatus || 'INCLUDED',
+    vatLabel: null as string | null,
+    vatDescription: null as string | null,
     attributes: defaultVariant?.attributes,
     variants: dbProduct.variants,
     customOptions: dbProduct.customOptions,
@@ -177,7 +180,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   // Fetch related products, global policies, and settings
   const categoryId = dbProduct.categoryId;
   
-  const [similarDb, sameBrandDb, relatedDb, globalPoliciesDb, settingsData] = await Promise.all([
+  const [similarDb, sameBrandDb, relatedDb, globalPoliciesDb, settingsData, vatOption] = await Promise.all([
     // Similar products (same category)
     prisma.product.findMany({
       where: { categoryId: categoryId, id: { not: dbProduct.id }, isActive: true, deletedAt: null },
@@ -201,8 +204,16 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     // Global Policies
     prisma.productPolicy.findMany(),
     // Settings
-    prisma.setting.findMany()
+    prisma.setting.findMany(),
+    // Chỉ lấy trạng thái đang gắn với sản phẩm; tránh tải dư toàn bộ danh mục VAT.
+    prisma.vatOption.findUnique({
+      where: { code: dbProduct.vatStatus || 'INCLUDED' },
+      select: { label: true, description: true },
+    })
   ]);
+
+  product.vatLabel = vatOption?.label || product.vatStatus;
+  product.vatDescription = vatOption?.description || null;
 
   const settingsMap: Record<string, string> = {};
   settingsData.forEach(s => {

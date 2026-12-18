@@ -74,6 +74,12 @@ const sidebarNavItems: SidebarItem[] = [
     permissionCode: "MANAGE_PRODUCTS",
   },
   {
+    title: "Tuỳ chọn giá & VAT",
+    href: "/admin/vat-options",
+    icon: Receipt,
+    permissionCode: "MANAGE_PRODUCTS",
+  },
+  {
     title: "Quản lý kho",
     href: "/admin/inventory",
     icon: Warehouse,

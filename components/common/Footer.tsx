@@ -111,7 +111,7 @@ export function Footer() {
   const email = getSetting('contact_email', 'support@mayvanphongxanh.com');
   const workTime = getSetting('work_time', 'Thứ 2 – Thứ 7 | 08:00 – 17:30');
   const technicalPhone = getSetting('technical_phone', '1900 1234');
-  const footerLogo = BRAND.logoPath;
+  const footerLogo = getSetting('footer_logo', BRAND.logoPath);
 
   const fbLink = getSetting('social_facebook', '');
   const youtubeLink = getSetting('social_youtube', '');
@@ -123,7 +123,7 @@ export function Footer() {
   const finalYoutubeLink = youtubeLink ? (youtubeLink.startsWith('http') ? youtubeLink : `https://youtube.com/${youtubeLink}`) : '#';
 
   return (
-    <footer className="bg-brand-ink text-gray-300">
+    <footer className="bg-brand-navy text-gray-300">
       {/* Top promo bar */}
       <div className="bg-primary/20 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-3">
@@ -152,8 +152,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Col 1: Company Info */}
           <div className="lg:col-span-1">
-            <div className="relative w-56 h-16 mb-4 rounded-lg bg-white p-2">
-              <Image src={footerLogo} alt={companyName} fill sizes="224px" className="object-contain object-left p-2" />
+            <div className="relative w-56 h-16 mb-4">
+              <Image src={footerLogo} alt={companyName} fill sizes="224px" className="object-contain object-left" />
             </div>
             <p className="text-xs text-gray-400 leading-relaxed mb-4">{companyDescription}</p>
 

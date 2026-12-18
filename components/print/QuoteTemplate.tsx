@@ -44,6 +44,10 @@ export function QuoteTemplate({ product, quantity, settings = {} }: QuoteTemplat
     vatNoticeText = '*(Ghi chú: Đơn giá trên không thuộc đối tượng chịu thuế VAT)';
     vatTerm = '• Đơn giá trên không thuộc đối tượng chịu thuế VAT.';
   }
+  if (!['INCLUDED', 'EXCLUDED', 'NONE'].includes(vatStatus) && product?.vatLabel) {
+    vatNoticeText = `*(Ghi chú: ${product.vatLabel})`;
+    vatTerm = `• ${product.vatLabel}.`;
+  }
 
   const defaultTerms = `${vatTerm}
 • Hình thức thanh toán: Tiền mặt hoặc chuyển khoản sau khi xác nhận đơn hàng.

@@ -67,7 +67,7 @@ export function Navigation({ categories: initialCategories = [] }: { categories?
     if (item.children && item.children.length > 0) {
       return (
         <div key={item.id} className="relative group h-11 flex items-center">
-          <button className="relative flex items-center gap-1 text-white/90 hover:text-white font-bold text-[13px] uppercase tracking-wider transition-colors h-full px-3 cursor-pointer after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[3px] after:bg-white after:scale-x-0 group-hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-center">
+          <button className="relative flex items-center gap-1 text-white/90 hover:text-white font-bold text-[13px] uppercase tracking-wider transition-colors h-full px-3 cursor-pointer after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[3px] after:bg-brand-gold after:scale-x-0 group-hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-center">
             {item.label}
             <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" />
           </button>
@@ -91,7 +91,7 @@ export function Navigation({ categories: initialCategories = [] }: { categories?
       <Link
         key={item.id}
         href={item.url || '#'}
-        className="relative flex items-center text-white/90 hover:text-white font-bold text-[13px] uppercase tracking-wider transition-colors h-11 px-3 group after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[3px] after:bg-white after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-center"
+        className="relative flex items-center text-white/90 hover:text-white font-bold text-[13px] uppercase tracking-wider transition-colors h-11 px-3 group after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[3px] after:bg-brand-gold after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-center"
       >
         {item.label}
       </Link>
@@ -112,7 +112,7 @@ export function Navigation({ categories: initialCategories = [] }: { categories?
             <button
               type="button"
               onClick={() => { setIsCatOpen(!isCatOpen); setActiveSide(null); }}
-              className="relative flex items-center gap-2 px-3 h-11 text-white/90 hover:text-white font-bold text-[13px] uppercase tracking-wider transition-colors cursor-pointer group after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[3px] after:bg-white after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-center"
+              className="relative flex items-center gap-2 px-3 h-11 text-white/90 hover:text-white font-bold text-[13px] uppercase tracking-wider transition-colors cursor-pointer group after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[3px] after:bg-brand-gold after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-center"
             >
               <LayoutGrid className="w-4 h-4" />
               <span>DANH MỤC SẢN PHẨM</span>

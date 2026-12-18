@@ -105,7 +105,7 @@ export function ProductCard({
   }, [showCompareErrorToast]);
 
   return (
-    <div className="group bg-white border border-gray-200 hover:border-primary overflow-hidden transition-all duration-300 h-full flex flex-col relative p-3 md:p-4 rounded-lg hover:shadow-[0_0_15px_rgba(46,125,50,0.15)]">
+    <div className="group bg-white border border-gray-200 hover:border-primary overflow-hidden transition-all duration-300 h-full flex flex-col relative p-3 md:p-4 rounded-lg hover:shadow-[0_0_15px_rgba(7,89,133,0.16)]">
       {/* Image Container */}
       <div 
         className="relative overflow-hidden bg-white h-72 sm:h-60 md:h-60 mb-3 sm:mb-4 flex items-center justify-center cursor-pointer group/img"
@@ -225,7 +225,7 @@ export function ProductCard({
             /* Khi sản phẩm có Giá Liên hệ: Chỉ hiển thị duy nhất 1 Nút Liên hệ tràn chiều ngang */
             <button 
               onClick={handleAddToCart}
-              className="w-full py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold rounded-lg flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+              className="w-full py-2 bg-brand-gold hover:bg-[#D99F00] text-brand-navy text-xs sm:text-sm font-bold rounded-lg flex items-center justify-center gap-1.5 shadow-xs transition-colors"
               title="Liên hệ báo giá"
             >
               <PhoneCall className="w-4 h-4 shrink-0" />

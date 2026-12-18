@@ -312,7 +312,7 @@ export function Header({ categories: initialCategories = [] }: { categories?: an
   const hotline = getSetting('contact_phone', '0987.654.321');
   const email = getSetting('contact_email', 'support@mayvanphongxanh.com');
   const workTime = getSetting('work_time', '08:00 – 17:30 (Thứ 2 – Thứ 7)');
-  const siteLogo = BRAND.logoPath;
+  const siteLogo = getSetting('site_logo', BRAND.logoPath);
 
   // Fetch categories nếu chưa có
   useEffect(() => {
@@ -353,7 +353,7 @@ export function Header({ categories: initialCategories = [] }: { categories?: an
     <header className="sticky top-0 z-50 w-full shadow-md">
       {/* ── Tier 1: Topbar ── */}
       <div
-        className={`bg-brand-ink text-white text-xs overflow-hidden transition-all duration-300 ease-in-out ${isScrolled ? 'max-h-0 py-0 opacity-0' : 'max-h-10 py-1.5 opacity-100'
+        className={`bg-brand-navy text-white text-xs overflow-hidden transition-all duration-300 ease-in-out ${isScrolled ? 'max-h-0 py-0 opacity-0' : 'max-h-10 py-1.5 opacity-100'
           }`}
       >
         <div className="mx-auto max-w-7xl px-4 flex justify-between items-center">
@@ -495,7 +495,7 @@ export function Header({ categories: initialCategories = [] }: { categories?: an
 
       {/* ── Tier 3: Navbar ── */}
       <div
-        className={`hidden lg:block bg-primary border-b-2 border-brand-yellow transition-all duration-300 ease-in-out ${isScrolled ? 'max-h-0 opacity-0 overflow-hidden' : 'max-h-16 opacity-100 overflow-visible'
+        className={`hidden lg:block bg-primary border-b-2 border-brand-gold transition-all duration-300 ease-in-out ${isScrolled ? 'max-h-0 opacity-0 overflow-hidden' : 'max-h-16 opacity-100 overflow-visible'
           }`}
       >
         <div className="mx-auto max-w-7xl px-4">
